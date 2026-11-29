@@ -111,9 +111,9 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule);
 
 <h1>Belgium should join the current localisation wave</h1>
 
-<p class="answer">Upvest withholds tax automatically only for German residents and treats everyone else as a tax alien. <strong>In Belgium four Upvest-powered offers are live (N26, bunq, Shares, Revolut) and none of them withholds Belgian tax on dividends or gains</strong>, while since 15 September 2026 Trade Republic handles the Belgian investment taxes through a Belgian branch. On the model below Belgium is in the top four with Italy and Spain and ahead of Austria in every one of 36 scenarios. After Belgium I would do Portugal, then Poland once PLN is supported.</p>
+<p class="answer">Upvest withholds tax automatically only for German residents and treats everyone else as a tax alien. <strong>In Belgium Upvest powers three offers on its own rails (N26, bunq, Shares), and Revolut uses Upvest under its own licence. None of them withholds Belgian tax on dividends or gains</strong>, while since 15 September 2026 Trade Republic handles the Belgian investment taxes through a Belgian branch. On the model below Belgium is in the top four with Italy and Spain and ahead of Austria in every one of 36 scenarios. After Belgium I would do Portugal, then Poland once PLN is supported.</p>
 
-<p class="small">How I got there: the value of localising a market is its savings pool times the Upvest-powered offers live there times how much it hurts a resident that the broker does nothing locally. The model has no weights to tune, and it puts Upvest's own EU wave near the top: Italy, Spain and Austria land in the top four. Belgium is the only market in the top four that is not in the wave.</p>
+<p class="small">The value of localising a market here is its savings pool times the Upvest-powered offers live there times how much it hurts a resident that the broker does nothing locally. My first model, a weighted score, failed a simple back-test: it ranked Spain seventh, although Upvest has already chosen Spain. The rebuilt model has no weights to fit and on the default setting Italy, Spain and Austria land in the top four. Austria drops out in the 12 scenarios that measure the pool in residents rather than money. That is a check against one known choice, not proof. Belgium is the only market in the top four that is not in the wave.</p>
 
 <h2 id="ladder">The ladder</h2>
 <p>Every market outside Germany, France and the UK where at least one Upvest-powered offer is confirmed live and where I could check the tax rules. Change the assumptions to see how stable the order is.</p>
@@ -127,7 +127,7 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule);
 </table>
 </div>
 <p class="small robust" id="robust"></p>
-<p class="small" id="ladder-note">Pain: 1 low, 3 high, my judgement from the tax rules (see method). Build items: local tax components Upvest would add, from gains withholding to a local branch. Revolut's EEA offer is likely live in every market here, so it is left out of the default count; the "Confirmed + Revolut" setting adds it.</p>
+<p class="small" id="ladder-note">Pain: 1 low, 3 high, my judgement from the tax rules (see method). Build items: local tax components Upvest would add, from gains withholding to a local branch. Revolut uses Upvest under its own licence and is likely live in every market here, so it is left out of the default count; the "Confirmed + Revolut" setting adds it.</p>
 <div class="tip" id="tip" role="status" hidden></div>
 
 <h2>Why Belgium, and why now</h2>
@@ -141,7 +141,7 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule);
   <li><time datetime="2027-03-01">1 Mar 2027</time>First yearly report on opted-out accounts (BELCOTAX 281.08) due from Belgian intermediaries.</li>
 </ol>
 <p>So a Belgian investing through N26 or bunq now files more than a Belgian at Trade Republic or a Belgian bank: the stock exchange tax each month after a trade, dividends and gains in the yearly return, and the foreign account with the National Bank. Austria shows where this goes. Trade Republic became tax-simple there in April 2025 and Scalable in October 2026, while N26 still tells Austrian clients that neither N26 nor Upvest withholds anything.</p>
-<p>One honest counterpoint. Withholding at 10% ignores the €10,000 exemption and losses until the yearly return, so some investors prefer to declare themselves. The product should offer the opt-out per account rather than force withholding.</p>
+<p>There is a counterpoint. Withholding at 10% ignores the €10,000 exemption and losses until the yearly return, so some investors prefer to declare themselves. The product should offer the opt-out per account rather than force withholding.</p>
 
 <h2>What Upvest would build for Belgium</h2>
 <div class="scroll">
@@ -157,6 +157,9 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule);
   </tbody>
 </table>
 </div>
+
+<h3>A route in two steps</h3>
+<p>Step one needs no branch. A foreign broker can collect the stock exchange tax for Belgian clients through a liable representative in Belgium, as DEGIRO does, and a yearly Belgian tax statement needs nothing local at all. Step two is withholding on dividends and gains, which only an intermediary established in Belgium may do: either Upvest itself or a client's Belgian branch, with Upvest calculating. For Revolut, which uses Upvest under its own licence, that part stays with Revolut.</p>
 
 <h2>After Belgium</h2>
 <ul>
@@ -182,7 +185,7 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule);
 <div class="limits">
 <p><strong>Value</strong> = savings pool × Upvest-powered offers live × tax-alien pain. A product, so a market with no offers live or no pain gets nothing, however large. Build effort is shown next to it, not subtracted. My first version added six weighted factors and subtracted effort. It ranked Spain seventh and Poland third and did not reproduce Upvest's own choice, because Upvest picked markets with some of the hardest local rules. That is where localisation is needed, so effort belongs on the cost side.</p>
 <p><strong>Robustness.</strong> 36 scenarios: three savings pools (deposits, deposits plus shares and funds, residents aged 15+), two client counts (with and without Revolut), three ways to turn pain into a number, rivals counted or not.</p>
-<p><strong>What it cannot see.</strong> Funded accounts, revenue and build cost per market. Offers live is a count of clients, not of users; swap in Upvest's own funded accounts per country and the order may change. The pain score is my reading of the tax rules, not a source figure. Tax facts from secondary sources are marked as such in the research notes. Nothing here has been checked with Upvest, its clients or a Belgian tax adviser yet.</p>
+<p><strong>What it cannot see.</strong> Funded accounts, revenue and build cost per market. Offers live is a count of clients, not of users; swap in Upvest's own funded accounts per country and the order may change. The pain score is my reading of the tax rules, not a source figure. Tax facts from secondary sources are marked as such in the research notes. Upvest's wave likely also follows its bank and broker pipeline, which public data cannot show. Nothing here has been checked with Upvest, its clients or a Belgian tax adviser yet.</p>
 </div>
 
 <h2>What exists already</h2>
@@ -194,6 +197,7 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule);
   <li>Clients: <a href="https://support.n26.com/de-at/app-und-produkte/savings-und-invest/wie-aktien-und-etfs-funktionieren-n26">N26 Austria</a>, <a href="https://help.bunq.com/articles/stocks-faq">bunq stocks FAQ</a> and the other client pages in the repository's research notes</li>
   <li>Belgium: <a href="https://www.deloitte.com/be/en/services/tax/blogs/capital-gains-tax-circular-on-withholding-tax-obligations-october.html">Deloitte on circular 2026/C/94</a> (23 Oct 2026); <a href="https://kielvo.be/en/kennis/opt-in-opt-out-meerwaardebelasting">Kielvo on opt-in and opt-out</a> (19 Nov 2026); <a href="https://www.test-aankoop.be/invest/beleggen/etf/artikels/trade-republic-belgie-beoordeling-kosten-fiscaliteit-beleggingen">Test Aankoop on Trade Republic Belgium</a> (15 Sep 2026); <a href="https://clearinvest.be/nl/brokers">ClearInvest broker comparison</a> (Oct 2026)</li>
   <li>Savings: <a href="https://ec.europa.eu/eurostat/databrowser/view/nasa_10_f_bs/default/table">Eurostat nasa_10_f_bs</a>, households, 2025, updated 27 Nov 2026</li>
+  <li>Belgian broker practice: <a href="https://brokertax.be/nl/belastingen">BrokerTax on who withholds what</a> (9 Aug 2026); <a href="https://www.beleggersapp.be/import/degiro">BeleggersApp on DEGIRO and the stock exchange tax</a> (Oct 2026)</li>
   <li>Austria: <a href="https://www.broker-test.at/news/wann-kommt-der-scalable-capital-steuerreport-2026-fuer-das-jahr-2025/">broker-test.at on Scalable and Trade Republic</a></li>
 </ul>
 

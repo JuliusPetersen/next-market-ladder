@@ -48,6 +48,10 @@ test("page claims match the model", () => {
   const top4 = rank(markets, DEFAULTS).slice(0, 4).map((r) => r.iso);
   for (const iso of ["IT", "ES", "AT", "BE"]) assert.ok(top4.includes(iso), `${iso} in default top 4`);
   assert.match(html, /Italy, Spain and Austria land in the top four/);
+  let atOut = 0;
+  for (const s of scenarios()) if (rank(markets, s).findIndex((x) => x.iso === "AT") >= 4) { atOut++; assert.equal(s.pool, "adults"); }
+  assert.equal(atOut, 12);
+  assert.match(html, /Austria drops out in the 12 scenarios that measure the pool in residents/);
 
   let beAhead = 0;
   for (const s of scenarios()) {
@@ -64,7 +68,7 @@ test("page claims match the model", () => {
   assert.match(html, /After Belgium I would do Portugal/);
 
   assert.deepEqual(get("BE").clients, ["N26", "Shares", "bunq"]);
-  assert.match(html, /four Upvest-powered offers are live \(N26, bunq, Shares, Revolut\)/);
+  assert.match(html, /Upvest powers three offers on its own rails \(N26, bunq, Shares\), and Revolut uses Upvest under its own licence/);
   assert.equal(get("PT").clients_live, 4);
   assert.match(html, /Four offers live \(N26, bunq, Plum, Shares\)/);
   assert.deepEqual(get("PT").clients, ["N26", "Plum", "Shares", "bunq"]);

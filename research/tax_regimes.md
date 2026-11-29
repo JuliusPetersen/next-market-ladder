@@ -207,3 +207,6 @@ Not verified (PwC page returned 404; no other source checked).
 | Slovakia | not verified | not verified | not verified | not verified | not verified |
 
 Burden scores are my judgement from the facts above, not a source figure.
+
+## Update 29 Nov 2026 (Belgium)
+Newer sources settle the Belgian points marked "not verified" above: Belgian-established intermediaries withhold the 10% CGT since 1 Jun 2026 with opt-out per account (S21 to S23); foreign brokers collect TOB only through a Belgian liable representative (DEGIRO does) and cannot withhold dividend tax or CGT (S30, S31); Trade Republic Belgium withholds TOB, 30% roerende voorheffing, Reynders tax and CGT on opt-in (S18, S29). S-numbers refer to sources.md.

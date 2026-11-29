@@ -38,7 +38,7 @@ for r in csv.DictReader(open(ROOT / "data/markets_input.csv")):
 
 out = {
     "as_of": "2026-11-28",
-    "note": "Revolut EEA is likely live in every market here; it is left out of clients_live because it adds the same to each market.",
+    "note": "Revolut uses Upvest under its own licence (BYOL omnibus) and is likely live in every market here; it is left out of clients_live and added back by the with_revolut setting.",
     "markets": markets,
 }
 (ROOT / "public/markets.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
