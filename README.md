@@ -17,7 +17,7 @@ Belgium. Upvest powers three offers there on its own rails (N26, bunq, Shares), 
 Value of localising a market = savings pool × Upvest-powered offers live × tax-alien pain.
 
 - Savings pool: household deposits from Eurostat's financial balance sheets (`nasa_10_f_bs`, 2025).
-- Offers live: confirmed Upvest-powered investing offers for residents, from 31 clients' help pages and press releases.
+- Offers live: confirmed Upvest-powered investing offers for residents, from the help pages and press releases of the clients on Upvest's public client list.
 - Tax-alien pain, 1 to 3: how much more a resident must file at a broker that does nothing locally than at a local one. My judgement from the tax rules in `research/tax_regimes.md`.
 
 It is a product on purpose. A market with no offers live or no pain gets nothing from localisation, however large it is.
