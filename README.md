@@ -59,7 +59,7 @@ npm test                                       # model and page-claim tests
 python analysis/build_workbook.py              # needs openpyxl
 python analysis/check_workbook.py              # recalculates all 36 scenarios in the workbook and compares with JS (needs formulas)
 node analysis/build_memo.mjs                   # rebuild docs/memo.html
-python3 -m http.server 8823 --directory public # view the page
+python3 -m http.server 8829 --directory public # view the page
 ```
 
 ## Author
