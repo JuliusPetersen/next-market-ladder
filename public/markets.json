@@ -1,0 +1,376 @@
+{
+ "as_of": "2026-11-28",
+ "note": "Revolut EEA is likely live in every market here; it is left out of clients_live because it adds the same to each market.",
+ "markets": [
+  {
+   "iso": "AT",
+   "name": "Austria",
+   "wave": "wave1",
+   "deposits_bn": 360.9,
+   "invested_bn": 174.2,
+   "adults15_m": 7.88,
+   "clients_live": 2,
+   "clients": [
+    "N26",
+    "bunq"
+   ],
+   "burden": 3,
+   "burden_reason": "E1kv self-assessment at 27.5% plus deemed income on non-reporting funds; local brokers withhold KESt as final tax",
+   "rivals_tax_simple": 3,
+   "rivals": "Trade Republic (Apr 2025), Scalable (Oct 2026), flatex AT",
+   "build": {
+    "gains_withholding": 1,
+    "dividend_withholding": 1,
+    "annual_tax_statement": 1,
+    "local_branch_or_representative": 1,
+    "special_regime": 1
+   },
+   "build_items": 5,
+   "special_note": "Fund reporting (Meldefonds) data for deemed income"
+  },
+  {
+   "iso": "IT",
+   "name": "Italy",
+   "wave": "wave1",
+   "deposits_bn": 1603.1,
+   "invested_bn": 1080.4,
+   "adults15_m": 51.92,
+   "clients_live": 4,
+   "clients": [
+    "Plum",
+    "Satispay",
+    "Shares",
+    "bunq"
+   ],
+   "burden": 3,
+   "burden_reason": "Quadro RT/RM/RW plus 0.2% IVAFE; local brokers act as withholding agent under regime amministrato",
+   "rivals_tax_simple": 2,
+   "rivals": "Trade Republic (Jan 2025), Scalable (branch Sep 2026)",
+   "build": {
+    "gains_withholding": 1,
+    "dividend_withholding": 1,
+    "annual_tax_statement": 1,
+    "local_branch_or_representative": 1,
+    "special_regime": 1
+   },
+   "build_items": 5,
+   "special_note": "IVAFE wealth tax on foreign accounts, loss-offset rules"
+  },
+  {
+   "iso": "ES",
+   "name": "Spain",
+   "wave": "wave1",
+   "deposits_bn": 1147.8,
+   "invested_bn": 803.3,
+   "adults15_m": 42.78,
+   "clients_live": 3,
+   "clients": [
+    "N26",
+    "Plum",
+    "bunq"
+   ],
+   "burden": 2,
+   "burden_reason": "Gains settled in Modelo 100 for everyone; dividend withholding by local agents; Modelo 720 for foreign holdings above 50k",
+   "rivals_tax_simple": 1,
+   "rivals": "Trade Republic (Spanish branch Jun 2025)",
+   "build": {
+    "gains_withholding": 0,
+    "dividend_withholding": 1,
+    "annual_tax_statement": 1,
+    "local_branch_or_representative": 1,
+    "special_regime": 1
+   },
+   "build_items": 4,
+   "special_note": "Modelo 720/721 foreign-asset reporting"
+  },
+  {
+   "iso": "BE",
+   "name": "Belgium",
+   "wave": "candidate",
+   "deposits_bn": 501.9,
+   "invested_bn": 436.2,
+   "adults15_m": 9.97,
+   "clients_live": 3,
+   "clients": [
+    "N26",
+    "Shares",
+    "bunq"
+   ],
+   "burden": 3,
+   "burden_reason": "Self-pay TOB per trade month, new 10% capital gains tax in the return, foreign account reported to the National Bank; Belgian-based brokers withhold all of it since 1 Jun 2026",
+   "rivals_tax_simple": 1,
+   "rivals": "Trade Republic (Belgian branch 15 Sep 2026); also Belgian banks and the Belgian branches of Saxo and Keytrade",
+   "build": {
+    "gains_withholding": 1,
+    "dividend_withholding": 1,
+    "annual_tax_statement": 1,
+    "local_branch_or_representative": 1,
+    "special_regime": 1
+   },
+   "build_items": 5,
+   "special_note": "TOB, Reynders tax, new CGT with opt-in/opt-out"
+  },
+  {
+   "iso": "NL",
+   "name": "Netherlands",
+   "wave": "candidate",
+   "deposits_bn": 678.0,
+   "invested_bn": 204.8,
+   "adults15_m": 15.35,
+   "clients_live": 5,
+   "clients": [
+    "N26",
+    "Plum",
+    "Shares",
+    "Webull EU",
+    "bunq"
+   ],
+   "burden": 1,
+   "burden_reason": "Box 3 deemed return: enter the 1 January value; local brokers withhold nothing either",
+   "rivals_tax_simple": 0,
+   "rivals": "none needed",
+   "build": {
+    "gains_withholding": 0,
+    "dividend_withholding": 0,
+    "annual_tax_statement": 1,
+    "local_branch_or_representative": 0,
+    "special_regime": 0
+   },
+   "build_items": 1,
+   "special_note": ""
+  },
+  {
+   "iso": "PT",
+   "name": "Portugal",
+   "wave": "candidate",
+   "deposits_bn": 267.7,
+   "invested_bn": 59.8,
+   "adults15_m": 9.95,
+   "clients_live": 4,
+   "clients": [
+    "N26",
+    "Plum",
+    "Shares",
+    "bunq"
+   ],
+   "burden": 2,
+   "burden_reason": "Anexo J line by line plus listing of foreign accounts; local agents withhold 28% on dividends",
+   "rivals_tax_simple": 0,
+   "rivals": "none found",
+   "build": {
+    "gains_withholding": 0,
+    "dividend_withholding": 1,
+    "annual_tax_statement": 1,
+    "local_branch_or_representative": 0,
+    "special_regime": 0
+   },
+   "build_items": 2,
+   "special_note": ""
+  },
+  {
+   "iso": "IE",
+   "name": "Ireland",
+   "wave": "candidate",
+   "deposits_bn": 221.0,
+   "invested_bn": 17.1,
+   "adults15_m": 4.44,
+   "clients_live": 3,
+   "clients": [
+    "N26",
+    "Plum",
+    "bunq"
+   ],
+   "burden": 2,
+   "burden_reason": "Form 11 self-assessment, ETF exit tax and 8-year deemed disposal; no withholding mechanism found for local brokers either (my judgement: localisation removes less pain here)",
+   "rivals_tax_simple": 0,
+   "rivals": "none found",
+   "build": {
+    "gains_withholding": 0,
+    "dividend_withholding": 0,
+    "annual_tax_statement": 1,
+    "local_branch_or_representative": 0,
+    "special_regime": 1
+   },
+   "build_items": 2,
+   "special_note": "ETF deemed disposal tracking"
+  },
+  {
+   "iso": "PL",
+   "name": "Poland",
+   "wave": "candidate",
+   "deposits_bn": 461.8,
+   "invested_bn": 86.1,
+   "adults15_m": 31.11,
+   "clients_live": 2,
+   "clients": [
+    "N26",
+    "Shares"
+   ],
+   "burden": 2,
+   "burden_reason": "PIT-38 computed by hand in PLN; local brokers send PIT-8C",
+   "rivals_tax_simple": 1,
+   "rivals": "XTB (PIT-8C)",
+   "build": {
+    "gains_withholding": 0,
+    "dividend_withholding": 1,
+    "annual_tax_statement": 1,
+    "local_branch_or_representative": 0,
+    "special_regime": 0
+   },
+   "build_items": 2,
+   "special_note": "PIT-8C information return"
+  },
+  {
+   "iso": "FI",
+   "name": "Finland",
+   "wave": "candidate",
+   "deposits_bn": 134.7,
+   "invested_bn": 142.2,
+   "adults15_m": 4.82,
+   "clients_live": 1,
+   "clients": [
+    "N26"
+   ],
+   "burden": 2,
+   "burden_reason": "Forms 9A and 16B and prepayment; local custodians report to Vero",
+   "rivals_tax_simple": 0,
+   "rivals": "none found",
+   "build": {
+    "gains_withholding": 0,
+    "dividend_withholding": 1,
+    "annual_tax_statement": 1,
+    "local_branch_or_representative": 0,
+    "special_regime": 0
+   },
+   "build_items": 2,
+   "special_note": ""
+  },
+  {
+   "iso": "DK",
+   "name": "Denmark",
+   "wave": "candidate",
+   "deposits_bn": 201.9,
+   "invested_bn": 211.8,
+   "adults15_m": 5.06,
+   "clients_live": 1,
+   "clients": [
+    "N26"
+   ],
+   "burden": 3,
+   "burden_reason": "Self-computed gains plus annual mark-to-market on funds and the positive list; local custodians report to SKAT",
+   "rivals_tax_simple": 0,
+   "rivals": "none found",
+   "build": {
+    "gains_withholding": 0,
+    "dividend_withholding": 0,
+    "annual_tax_statement": 1,
+    "local_branch_or_representative": 0,
+    "special_regime": 1
+   },
+   "build_items": 2,
+   "special_note": "Mark-to-market on funds"
+  },
+  {
+   "iso": "GR",
+   "name": "Greece",
+   "wave": "candidate",
+   "deposits_bn": 177.1,
+   "invested_bn": 48.4,
+   "adults15_m": 9.05,
+   "clients_live": 2,
+   "clients": [
+    "N26",
+    "Plum"
+   ],
+   "burden": 1,
+   "burden_reason": "Most gains on small holdings exempt; dividends on form E1",
+   "rivals_tax_simple": 0,
+   "rivals": "none found",
+   "build": {
+    "gains_withholding": 0,
+    "dividend_withholding": 1,
+    "annual_tax_statement": 1,
+    "local_branch_or_representative": 0,
+    "special_regime": 0
+   },
+   "build_items": 2,
+   "special_note": ""
+  },
+  {
+   "iso": "LU",
+   "name": "Luxembourg",
+   "wave": "candidate",
+   "deposits_bn": 57.3,
+   "invested_bn": 27.3,
+   "adults15_m": 0.58,
+   "clients_live": 2,
+   "clients": [
+    "Shares",
+    "bunq"
+   ],
+   "burden": 1,
+   "burden_reason": "Gains after 6 months exempt; declare dividends",
+   "rivals_tax_simple": 0,
+   "rivals": "none found",
+   "build": {
+    "gains_withholding": 0,
+    "dividend_withholding": 0,
+    "annual_tax_statement": 1,
+    "local_branch_or_representative": 0,
+    "special_regime": 0
+   },
+   "build_items": 1,
+   "special_note": ""
+  },
+  {
+   "iso": "EE",
+   "name": "Estonia",
+   "wave": "candidate",
+   "deposits_bn": 16.2,
+   "invested_bn": 11.4,
+   "adults15_m": 1.16,
+   "clients_live": 1,
+   "clients": [
+    "N26"
+   ],
+   "burden": 1,
+   "burden_reason": "Investment account deferral available; simple return",
+   "rivals_tax_simple": 0,
+   "rivals": "none found",
+   "build": {
+    "gains_withholding": 0,
+    "dividend_withholding": 0,
+    "annual_tax_statement": 1,
+    "local_branch_or_representative": 0,
+    "special_regime": 0
+   },
+   "build_items": 1,
+   "special_note": ""
+  },
+  {
+   "iso": "LT",
+   "name": "Lithuania",
+   "wave": "candidate",
+   "deposits_bn": 33.3,
+   "invested_bn": 4.1,
+   "adults15_m": 2.48,
+   "clients_live": 1,
+   "clients": [
+    "N26"
+   ],
+   "burden": 2,
+   "burden_reason": "New progressive rates from 2026; self-declared",
+   "rivals_tax_simple": 0,
+   "rivals": "none found",
+   "build": {
+    "gains_withholding": 0,
+    "dividend_withholding": 0,
+    "annual_tax_statement": 1,
+    "local_branch_or_representative": 0,
+    "special_regime": 0
+   },
+   "build_items": 1,
+   "special_note": ""
+  }
+ ]
+}

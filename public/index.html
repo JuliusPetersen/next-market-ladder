@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Next market ladder</title>
+<meta name="description" content="Which European market should a pan-European investment custodian localise after Spain, Austria, Italy and Switzerland? A model from public data, checked against the wave already announced.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f6f7f5;
+  --sheet: #ffffff;
+  --ink: #15202e;
+  --ink-2: #4a5563;
+  --ink-3: #6b7480;
+  --rule: #dde1e4;
+  --tint: #eef1f4;
+  --bar: #2a78d6;
+  --bar-wave: #eb6834;
+  --focus: #1c5cab;
+  --mark: #fff4c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121417; --sheet: #1a1d21; --ink: #eceef0; --ink-2: #c1c6cc; --ink-3: #9aa1a9;
+    --rule: #33383e; --tint: #22262b; --bar: #3987e5; --bar-wave: #d95926; --focus: #86b6ef; --mark: #3a3420;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121417; --sheet: #1a1d21; --ink: #eceef0; --ink-2: #c1c6cc; --ink-3: #9aa1a9;
+  --rule: #33383e; --tint: #22262b; --bar: #3987e5; --bar-wave: #d95926; --focus: #86b6ef; --mark: #3a3420;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 17px/1.6 "IBM Plex Sans", system-ui, sans-serif;
+}
+a { color: var(--focus); text-underline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+.sheet { background: var(--sheet); border: 1px solid var(--rule); padding: 24px 18px; }
+@media (min-width: 700px) { .sheet { padding: 44px 52px; } }
+h1, h2, h3 { font-family: "IBM Plex Sans Condensed", "IBM Plex Sans", sans-serif; font-weight: 600; line-height: 1.2; }
+h1 { font-size: 2.1rem; margin: 0 0 18px; max-width: 22ch; letter-spacing: -0.01em; }
+h2 { font-size: 1.35rem; margin: 44px 0 10px; }
+h3 { font-size: 1.05rem; margin: 26px 0 6px; }
+p { margin: 0 0 14px; max-width: 68ch; }
+.memo { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; margin: 0 0 26px; padding: 0 0 18px; border-bottom: 1px solid var(--rule); font-size: 0.92rem; color: var(--ink-2); }
+.memo dt { color: var(--ink-3); }
+.memo dd { margin: 0; }
+.answer { font-size: 1.12rem; }
+.answer strong { font-weight: 600; }
+.small { font-size: 0.9rem; color: var(--ink-2); }
+
+/* ladder */
+.controls { display: grid; gap: 10px; margin: 18px 0 14px; padding: 14px; background: var(--tint); }
+@media (min-width: 700px) { .controls { grid-template-columns: 1fr 1fr; } }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { font-size: 0.85rem; color: var(--ink-2); padding: 0; margin-bottom: 4px; }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; }
+.seg label { position: relative; }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg span { display: inline-block; padding: 5px 9px; font-size: 0.84rem; border: 1px solid var(--rule); background: var(--sheet); border-radius: 3px; cursor: pointer; }
+.seg input:checked + span { border-color: var(--ink); background: var(--ink); color: var(--sheet); }
+.seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 1px; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: var(--ink-2); margin: 0 0 8px; }
+.key i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+th { font-weight: 500; color: var(--ink-3); font-size: 0.82rem; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.ladder td.bar { width: 42%; }
+.track { position: relative; height: 14px; }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; background: var(--bar); min-width: 2px; }
+.fill.wave { background: var(--bar-wave); }
+.ladder tr.hl td { background: var(--mark); }
+.tag { font-size: 0.78rem; color: var(--ink-3); white-space: nowrap; }
+.ladder tbody tr { cursor: default; }
+.tip { position: fixed; z-index: 5; max-width: 280px; padding: 10px 12px; background: var(--sheet); color: var(--ink); border: 1px solid var(--ink-3); font-size: 0.84rem; line-height: 1.45; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.tip[hidden] { display: none; }
+.robust { margin-top: 12px; }
+.scroll { overflow-x: auto; }
+@media (max-width: 520px) { .hide-sm { display: none; } .ladder td.bar { width: 34%; } }
+
+/* timeline */
+ol.time { list-style: none; padding: 0; margin: 12px 0; border-left: 2px solid var(--rule); }
+ol.time li { position: relative; padding: 0 0 12px 18px; }
+ol.time li::before { content: ""; position: absolute; left: -6px; top: 0.55em; width: 10px; height: 10px; border-radius: 50%; background: var(--sheet); border: 2px solid var(--ink-3); }
+ol.time li.up::before { border-color: var(--bar-wave); background: var(--bar-wave); }
+ol.time time { display: block; font-size: 0.85rem; color: var(--ink-3); }
+ul { padding-left: 1.2em; margin: 0 0 14px; }
+li { margin-bottom: 6px; max-width: 66ch; }
+.limits { border-left: 3px solid var(--ink-3); padding-left: 14px; }
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 0.88rem; color: var(--ink-2); }
+.src li { font-size: 0.88rem; }
+</style>
+</head>
+<body>
+<main>
+<article class="sheet">
+<dl class="memo">
+  <dt>For</dt><dd>Strategy team, Upvest (unsolicited, independent work)</dd>
+  <dt>From</dt><dd>Julius Petersen, MSc student at Nova SBE, Lisbon</dd>
+  <dt>Date</dt><dd>28 November 2026, public sources only</dd>
+  <dt>Question</dt><dd>After Spain, Austria, Italy and Switzerland, which market should get local tax handling next?</dd>
+</dl>
+
+<h1>Belgium should join the current localisation wave</h1>
+
+<p class="answer">Upvest withholds tax automatically only for German residents and treats everyone else as a tax alien. <strong>In Belgium four Upvest-powered offers are live (N26, bunq, Shares, Revolut) and none of them handles Belgian tax</strong>, while since 15 September 2026 Trade Republic does all of it through a Belgian branch. On the model below Belgium ranks with Italy and Spain and ahead of Austria in every one of 36 scenarios. After Belgium I would do Portugal, then Poland once PLN is supported.</p>
+
+<p class="small">How I got there: the value of localising a market is its savings pool times the Upvest-powered offers live there times how much it hurts a resident that the broker does nothing locally. Without any tuning this reproduces Upvest's own EU wave: Italy, Spain and Austria land in the top four. Belgium is the one market at that level that is not in the wave.</p>
+
+<h2 id="ladder">The ladder</h2>
+<p>Every market where at least one Upvest-powered offer is confirmed live and where I could check the tax rules. Change the assumptions to see how stable the order is.</p>
+
+<form class="controls" id="controls" aria-label="Model assumptions"></form>
+<div class="key" aria-hidden="true"><span><i style="background:var(--bar-wave)"></i>In Upvest's announced wave</span><span><i style="background:var(--bar)"></i>Not in the wave</span></div>
+<div class="scroll">
+<table class="ladder" aria-describedby="ladder-note">
+  <thead><tr><th>#</th><th>Market</th><th class="bar"><span class="hide-sm">Value of localising, </span>top = 100</th><th class="num">Offers live</th><th class="num">Pain</th><th class="num hide-sm">Build items</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+</div>
+<p class="small robust" id="robust"></p>
+<p class="small" id="ladder-note">Pain: 1 low, 3 high, my judgement from the tax rules (see method). Build items: local tax components Upvest would add, from gains withholding to a local branch. Revolut's EEA offer is likely live in every market here, so it is left out of the default count; the "Confirmed + Revolut" setting adds it.</p>
+<div class="tip" id="tip" role="status" hidden></div>
+
+<h2>Why Belgium, and why now</h2>
+<p>Belgium had no capital gains tax on shares. That changed in 2026, and the collection rule favours brokers with a Belgian address.</p>
+<ol class="time">
+  <li><time datetime="2026-04-06">6 Apr 2026</time>Law on a 10% tax on capital gains on financial assets, first €10,000 a year exempt, effective from 1 January 2026.</li>
+  <li class="up"><time datetime="2026-06-01">1 Jun 2026</time>Intermediaries established in Belgium start withholding it at every sale, unless the client opts out per account. Brokers without a Belgian establishment withhold nothing, so their clients declare everything themselves.</li>
+  <li><time datetime="2026-07-10">10 Jul 2026</time>Upvest's Europe page already names Spain, Austria, Italy and Switzerland as the next wave (Wayback copy).</li>
+  <li class="up"><time datetime="2026-09-15">15 Sep 2026</time>Trade Republic opens a Belgian branch with a BE IBAN and withholds the stock exchange tax, the 30% withholding on dividends and interest, the Reynders tax and the new tax for clients who keep withholding on. It says it has more than 100,000 Belgian clients.</li>
+  <li><time datetime="2026-10-20">20 Oct 2026</time>Circular 2026/C/94 sets out the withholding rules.</li>
+  <li><time datetime="2027-03-01">1 Mar 2027</time>First yearly report on opted-out accounts (BELCOTAX 281.08) due from Belgian intermediaries.</li>
+</ol>
+<p>So a Belgian at N26 or bunq now files more than a Belgian at Trade Republic or a Belgian bank: the stock exchange tax each month after a trade, dividends and gains in the yearly return, and the foreign account with the National Bank. Austria shows where this goes. Trade Republic became tax-simple there in April 2025 and Scalable in October 2026, while N26 still tells Austrian clients that neither N26 nor Upvest withholds anything.</p>
+<p>One honest counterpoint. Withholding at 10% ignores the €10,000 exemption and losses until the yearly return, so some investors prefer to declare themselves. The product should offer the opt-out per account rather than force withholding.</p>
+
+<h2>What Upvest would build for Belgium</h2>
+<div class="scroll">
+<table>
+  <thead><tr><th>Component</th><th>Rule</th><th>Open point</th></tr></thead>
+  <tbody>
+    <tr><td>Capital gains withholding</td><td>10% at sale from 1 Jun 2026, opt-out per account, yearly BELCOTAX 281.08 for opted-out accounts</td><td>Needs an establishment in Belgium. Under bring-your-own-licence a client with a Belgian branch could be the withholding agent, with Upvest calculating</td></tr>
+    <tr><td>Stock exchange tax (TOB)</td><td>0.12%, 0.35% or 1.32% per trade by product, paid by the intermediary by the end of the next month</td><td>Upvest already pays transaction taxes elsewhere; whether its engine covers TOB I could not check</td></tr>
+    <tr><td>Withholding on dividends and interest</td><td>30% roerende voorheffing</td><td>Same engine as German KESt, new rates and exemptions</td></tr>
+    <tr><td>Reynders tax</td><td>On funds and ETFs with at least 10% bonds</td><td>Needs fund composition data</td></tr>
+    <tr><td>Tax on securities accounts</td><td>Yearly, on accounts above €1 million</td><td>Few retail accounts affected</td></tr>
+    <tr><td>Yearly Belgian tax statement</td><td>What the resident needs for the return</td><td>Like the French IFU Upvest already produces</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>After Belgium</h2>
+<ul>
+  <li><strong>Portugal next.</strong> Four offers live (N26, bunq, Plum, Shares) and the lightest build: 28% withholding on dividends and a statement for annex J. Per build item it is worth almost as much as Belgium.</li>
+  <li><strong>Poland after PLN.</strong> A large savings pool and a clear pain (PIT-38 by hand, while Polish brokers send PIT-8C), but Upvest lists EUR, GBP and USD, so currency comes first.</li>
+  <li><strong>The Netherlands needs no tax build.</strong> Five offers live, but box 3 taxes a deemed return and Dutch brokers withhold nothing either. Sell there as it is.</li>
+  <li><strong>Austria stays in the wave for its rivals.</strong> On value it is the smallest of the wave, but three rivals are already tax-simple there, so the cost of waiting is highest.</li>
+  <li><strong>Switzerland is outside what the model can see.</strong> I found no live Upvest-powered offer and private gains are tax-free. Upvest probably has prospects there that public data does not show.</li>
+</ul>
+
+<h2>How to track it in the OKRs</h2>
+<p>A suggestion for the expansion objective, with targets left to the team because they depend on internal numbers.</p>
+<ul>
+  <li>Objective: residents of every wave market can invest through an Upvest client without filing anything themselves.</li>
+  <li>Share of funded accounts held by residents of markets with local tax handling.</li>
+  <li>Funded accounts of tax aliens in Belgium, Austria, Italy and Spain, trending down as clients switch on local tax.</li>
+  <li>Clients live with local tax per wave market (in Belgium: N26, bunq, Shares, Revolut).</li>
+  <li>Days from a tax change taking effect to Upvest support. For Belgium the clock started on 1 June 2026.</li>
+  <li>Business link: assets and orders per funded account in localised against non-localised markets, to test whether localisation pays.</li>
+</ul>
+
+<h2>Method and limits</h2>
+<div class="limits">
+<p><strong>Value</strong> = savings pool × Upvest-powered offers live × tax-alien pain. A product, so a market with no offers live or no pain gets nothing, however large. Build effort is shown next to it, not subtracted. My first version added six weighted factors and subtracted effort. It ranked Spain seventh and Poland third and did not reproduce Upvest's own choice, because Upvest picked exactly the markets with the hardest local rules. That is where localisation is needed, so effort belongs on the cost side.</p>
+<p><strong>Robustness.</strong> 36 scenarios: three savings pools (deposits, deposits plus shares and funds, adults), two client counts (with and without Revolut), three ways to turn pain into a number, rivals counted or not.</p>
+<p><strong>What it cannot see.</strong> Funded accounts, revenue and build cost per market. Offers live is a count of clients, not of users; swap in Upvest's own funded accounts per country and the order may change. The pain score is my reading of the tax rules, not a source figure. Tax facts from secondary sources are marked as such in the research notes. Nothing here has been checked with Upvest, its clients or a Belgian tax adviser yet.</p>
+</div>
+
+<h2>What exists already</h2>
+<p>Upvest's page names the wave but gives no reasoning. Consumer sites compare tax rules per country for investors, and data vendors sell tax feeds to custodians. In 20 searches across Upvest's docs, competitors, product sites, communities and GitHub I found no analysis that scores markets by what a custodian must build locally where its clients are already live. The full log is in the repository.</p>
+
+<h2>Sources</h2>
+<ul class="src">
+  <li>Upvest: <a href="https://upvest.co/europe">Europe page</a> and <a href="http://web.archive.org/web/20260710164604/https://upvest.co/europe">10 Jul 2026 copy</a>; <a href="https://docs.upvest.co/products/tol/guides/users/users_tax_onboarding">user tax onboarding</a> ("tax-aliens"); <a href="https://docs.upvest.co/news">release notes</a>; <a href="https://upvest.co/success-stories">success stories</a>, read 28 Nov 2026</li>
+  <li>Clients: <a href="https://support.n26.com/de-at/app-und-produkte/savings-und-invest/wie-aktien-und-etfs-funktionieren-n26">N26 Austria</a>, <a href="https://help.bunq.com/articles/stocks-faq">bunq stocks FAQ</a> and 29 more client pages in the repository's research notes</li>
+  <li>Belgium: <a href="https://www.deloitte.com/be/en/services/tax/blogs/capital-gains-tax-circular-on-withholding-tax-obligations-october.html">Deloitte on circular 2026/C/94</a> (23 Oct 2026); <a href="https://kielvo.be/en/kennis/opt-in-opt-out-meerwaardebelasting">Kielvo on opt-in and opt-out</a> (19 Nov 2026); <a href="https://www.test-aankoop.be/invest/beleggen/etf/artikels/trade-republic-belgie-beoordeling-kosten-fiscaliteit-beleggingen">Test Aankoop on Trade Republic Belgium</a> (15 Sep 2026); <a href="https://clearinvest.be/nl/brokers">ClearInvest broker comparison</a> (Oct 2026)</li>
+  <li>Savings: <a href="https://ec.europa.eu/eurostat/databrowser/view/nasa_10_f_bs/default/table">Eurostat nasa_10_f_bs</a>, households, 2025, updated 27 Nov 2026</li>
+  <li>Austria: <a href="https://www.broker-test.at/news/wann-kommt-der-scalable-capital-steuerreport-2026-fuer-das-jahr-2025/">broker-test.at on Scalable and Trade Republic</a></li>
+</ul>
+
+<footer>
+  <p>Independent work by Julius Petersen for an application to Upvest's Strategy Intern role. Not affiliated with or endorsed by Upvest or any company named. Not tax advice. Made with Claude Code; the model, data and research notes are in the <a href="https://github.com/JuliusPetersen/next-market-ladder">repository</a>, the <a href="next-market-ladder-model.xlsx">Excel model</a> has the same logic in live formulas, and the <a href="memo.pdf">one-page memo</a> sums it up. Corrections are welcome on <a href="https://www.linkedin.com/in/julius-petersen-is">LinkedIn</a>.</p>
+</footer>
+</article>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
