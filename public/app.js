@@ -75,10 +75,12 @@ function render() {
   const idx = (iso) => ranked.find((r) => r.iso === iso);
   const be = idx("BE");
   const at = idx("AT");
-  robustEl.textContent = `With these settings Belgium is #${be.rank} at ${fmt(be.index)} and Austria #${at.rank} at ${fmt(at.index)}. ` +
-    `Across all 36 scenarios Belgium is in the top four in ${fmt(robustness(markets, 4).BE * 100)}% of them, ` +
+  robustEl.textContent = `With these settings Belgium is #${be.rank} with ${fmt(be.index)} of 100 and Austria #${at.rank} with ${fmt(at.index)}. ` +
+    `Across all 36 scenarios Belgium is in the top four in ${share(robustness(markets, 4).BE)}, ` +
     `and first among the markets outside the wave in ${fmt(robustness(markets.filter((x) => x.wave === "candidate"), 1).BE * 100)}%.`;
 }
+
+const share = (s) => (s === 1 ? "all of them" : `${fmt(s * 100)}% of them`);
 
 function place(x, y) {
   const w = tip.offsetWidth;

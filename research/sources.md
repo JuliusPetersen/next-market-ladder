@@ -30,3 +30,4 @@
 | S26 | Tax regime research (20 markets) | research/tax_regimes.md | 28 Nov 2026 | Per-country withholding, self-declaration duties, tax-simple routes, neobroker tax handling, with authority and adviser sources |
 | S27 | broker-test.at, Scalable steuereinfach ab 8. Oktober 2026 | https://www.broker-test.at/news/wann-kommt-der-scalable-capital-steuerreport-2026-fuer-das-jahr-2025/ | 2026 | Scalable withholds Austrian KESt from 8 Oct 2026; Trade Republic since 24 Apr 2025 |
 | S28 | Upvest, Pan-European infrastructure (currencies) | https://upvest.co/europe | read 28 Nov 2026 | Multi-currency investing in EUR, GBP and USD, "additional currencies added over time" (relevant to Poland, PLN) |
+| S29 | BesteBroker.be, Trade Republic België review | https://www.bestebroker.be/reviews/trade-republic-belgie | checked 17 Nov 2026 | On the Belgian account TR withholds TOB, 30% roerende voorheffing on dividends and interest, Reynders tax; CGT only with opt-in |

@@ -10,7 +10,7 @@ Upvest withholds tax automatically only for German residents. Its docs call ever
 
 ## Answer
 
-Belgium. Four Upvest-powered offers are live there (N26, bunq, Shares, Revolut) and none handles Belgian tax. Since 1 June 2026 intermediaries established in Belgium withhold the new 10% capital gains tax, and since 15 September 2026 Trade Republic handles all Belgian taxes through a Belgian branch. After Belgium: Portugal, then Poland once PLN is supported. The Netherlands is large but needs no tax build.
+Belgium. Four Upvest-powered offers are live there (N26, bunq, Shares, Revolut) and none withholds Belgian tax on dividends or gains. Since 1 June 2026 intermediaries established in Belgium withhold the new 10% capital gains tax, and since 15 September 2026 Trade Republic handles the Belgian investment taxes through a Belgian branch. After Belgium: Portugal, then Poland once PLN is supported. The Netherlands is large but needs little tax build.
 
 ## The model
 
@@ -24,7 +24,7 @@ It is a product on purpose. A market with no offers live or no pain gets nothing
 
 ### How the idea changed
 
-My first version was a weighted score of six factors that subtracted build effort. With equal weights it ranked Spain seventh and Poland third, so it did not reproduce the choice Upvest had already made. Upvest picked exactly the markets with the hardest local rules, because that is where clients can't compete without localisation. So build effort now sits next to the value as a cost, not inside it. The new model has no free weights and puts Italy, Spain and Austria in the top four without tuning.
+My first version was a weighted score of six factors that subtracted build effort. With equal weights it ranked Spain seventh and Poland third, so it did not reproduce the choice Upvest had already made. Upvest picked markets with some of the hardest local rules, likely because that is where clients can't compete without localisation. So build effort now sits next to the value as a cost, not inside it. The new model has no weights to fit and puts Italy, Spain and Austria in the top four.
 
 ### Robustness
 
